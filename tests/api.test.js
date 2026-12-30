@@ -194,11 +194,12 @@ test('commande Mobile Money (mode démo) : création, validation, stock', async 
 
   // Le commerçant voit la commande et peut la faire évoluer
   const list = await call(`/api/shops/${demoShopId}/orders`, { auth: cookie });
-  const mine = list.data.orders.find((o) => o.id === order.id);
+  const mine = list.data.orders.find((o) => o.reference === order.reference);
   assert.ok(mine, 'commande visible dans le tableau de bord');
+  assert.ok(mine.id, 'identifiant interne présent côté commerçant');
   assert.equal(mine.payment_status, 'paid');
 
-  const moved = await call(`/api/orders/${order.id}`, {
+  const moved = await call(`/api/orders/${mine.id}`, {
     method: 'PATCH',
     auth: cookie,
     body: { status: 'confirmed' },
@@ -259,13 +260,33 @@ test('commande en paiement à la livraison et cloisonnement des accès', async (
   });
   assert.equal(confirm.status, 400);
 
+  // Retrouve la commande côté commerçant propriétaire
+  const list = await call(`/api/shops/${demoShopId}/orders`, { auth: cookie });
+  const mine = list.data.orders.find((o) => o.reference === created.data.order.reference);
+  assert.ok(mine && mine.id, 'commande COD visible pour le propriétaire');
+  assert.equal(mine.payment_status, 'unpaid');
+
   // Un autre commerçant ne peut ni lire ni modifier cette commande
   const other = await call(`/api/shops/${demoShopId}/orders`, { auth: cookie2 });
   assert.equal(other.status, 404);
-  const patch = await call(`/api/orders/${created.data.order.id}`, {
+  const patch = await call(`/api/orders/${mine.id}`, {
     method: 'PATCH',
     auth: cookie2,
     body: { status: 'delivered' },
   });
   assert.equal(patch.status, 404);
+
+  const afterAttack = await call(`/api/shops/${demoShopId}/orders`, { auth: cookie });
+  const untouched = afterAttack.data.orders.find((o) => o.reference === created.data.order.reference);
+  assert.equal(untouched.status, 'pending', 'statut inchangé après tentative non autorisée');
+
+  // Le propriétaire peut clôturer la commande (paiement à la livraison encaissé)
+  const delivered = await call(`/api/orders/${mine.id}`, {
+    method: 'PATCH',
+    auth: cookie,
+    body: { status: 'delivered' },
+  });
+  assert.equal(delivered.status, 200, JSON.stringify(delivered.data));
+  assert.equal(delivered.data.order.status, 'delivered');
+  assert.equal(delivered.data.order.payment_status, 'paid');
 });
