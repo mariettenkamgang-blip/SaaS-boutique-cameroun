@@ -70,8 +70,10 @@ after(() => {
 test('config publique et vitrine démo', async () => {
   const cfg = await call('/api/config', { auth: null });
   assert.equal(cfg.status, 200);
-  assert.equal(cfg.data.payment.provider, 'campay');
+  assert.ok(['campay', 'demo'].includes(cfg.data.payment.provider));
+  assert.equal(typeof cfg.data.payment.live, 'boolean');
   assert.equal(cfg.data.payment.currency, 'XAF');
+  assert.deepEqual(cfg.data.payment.operators.map((o) => o.id), ['mtn', 'orange']);
   assert.equal(cfg.data.demo.shop_slug, 'loryflow-demo');
 
   const shop = await call('/api/public/shops/loryflow-demo', { auth: null });
@@ -162,7 +164,7 @@ test('commande Mobile Money (mode démo) : création, validation, stock', async 
   assert.equal(payment.mode, 'demo');
   assert.equal(payment.operator, 'mtn');
   assert.equal(payment.operator_label, 'MTN Mobile Money');
-  assert.equal(order.customer_phone, '237690112233', 'téléphone normalisé');
+  assert.equal(order.customer_phone, '237 •• •• 33', 'téléphone normalisé puis masqué côté public');
 
   // Stock décrémenté après commande
   const afterShop = await call('/api/public/shops/loryflow-demo', { auth: null });
