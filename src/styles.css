@@ -1,0 +1,173 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Fraunces", ui-serif, Georgia, "Times New Roman", serif;
+
+  --color-cream-50: #fbf8f3;
+  --color-cream-100: #f4eee3;
+  --color-cream-200: #e8dccb;
+  --color-cream-300: #d8c7ae;
+
+  --color-ink-950: #16130e;
+  --color-ink-900: #221e17;
+  --color-ink-700: #463f33;
+  --color-ink-500: #736a5b;
+  --color-ink-400: #948a7a;
+
+  --color-clay-50: #fdf3ec;
+  --color-clay-100: #fbe4d5;
+  --color-clay-200: #f5c3a4;
+  --color-clay-500: #d45b2c;
+  --color-clay-600: #b5481f;
+  --color-clay-700: #8f3818;
+
+  --color-moss-50: #ecf6ef;
+  --color-moss-100: #d7ecdf;
+  --color-moss-600: #1d7a4c;
+  --color-moss-700: #0f5132;
+
+  --color-gold-100: #f8ecd2;
+  --color-gold-500: #c9962f;
+  --color-gold-600: #a67b22;
+
+  --shadow-lift: 0 30px 70px -38px rgb(22 19 14 / 0.45);
+  --shadow-card: 0 12px 32px -24px rgb(22 19 14 / 0.35);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    background-color: var(--color-cream-50);
+    color: var(--color-ink-950);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: rgb(212 91 44 / 0.22);
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    padding: 0.625rem 1.25rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.3;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.15s, color 0.15s, border-color 0.15s, transform 0.1s, box-shadow 0.15s, opacity 0.15s;
+  }
+  .btn:active {
+    transform: scale(0.98);
+  }
+  .btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+  .btn-primary {
+    @apply bg-ink-950 text-cream-50 hover:bg-clay-600;
+  }
+  .btn-accent {
+    @apply bg-clay-600 text-white hover:bg-clay-700;
+  }
+  .btn-outline {
+    @apply border border-ink-950/20 bg-white text-ink-950 hover:border-ink-950/40 hover:bg-cream-100;
+  }
+  .btn-ghost {
+    @apply text-ink-700 hover:bg-ink-950/5;
+  }
+  .btn-danger {
+    @apply bg-rose-600 text-white hover:bg-rose-700;
+  }
+  .btn-sm {
+    padding: 0.45rem 0.9rem;
+    font-size: 0.8125rem;
+  }
+  .btn-lg {
+    padding: 0.85rem 1.75rem;
+    font-size: 1rem;
+  }
+
+  .input {
+    @apply w-full rounded-xl border border-ink-950/10 bg-white px-3.5 py-2.5 text-sm text-ink-950 outline-none transition placeholder:text-ink-400 focus:border-clay-500 focus:ring-4 focus:ring-clay-500/10;
+  }
+  .label {
+    @apply mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-ink-500;
+  }
+  .field-error {
+    @apply mt-1.5 text-xs font-medium text-rose-600;
+  }
+  .card {
+    @apply rounded-2xl border border-ink-950/10 bg-white shadow-card;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-ink-950/10 bg-white px-3 py-1.5 text-xs font-semibold text-ink-700 transition hover:border-ink-950/30;
+  }
+  .chip-active {
+    @apply border-ink-950 bg-ink-950 text-cream-50 hover:border-ink-950;
+  }
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-rise {
+  animation: rise 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes slide-in {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+.animate-slide-in {
+  animation: slide-in 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+.animate-sheet-up {
+  animation: sheet-up 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}

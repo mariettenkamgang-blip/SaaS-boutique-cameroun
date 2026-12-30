@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5B2333"/><stop offset="1" stop-color="#9C3D5A"/></linearGradient>
+<radialGradient id="vg" cx="50%" cy="42%" r="78%"><stop offset="52%" stop-color="#000" stop-opacity="0"/><stop offset="100%" stop-color="#000" stop-opacity="0.4"/></radialGradient>
+</defs>
+<rect width="800" height="1000" fill="url(#bg)"/>
+<g><circle cx="410" cy="470" r="430" fill="none" stroke="#FFE9EF" stroke-width="26" opacity="0.85"/><circle cx="410" cy="470" r="340" fill="none" stroke="#F7C9D3" stroke-width="26" opacity="0.85"/><circle cx="410" cy="470" r="250" fill="none" stroke="#FFE9EF" stroke-width="26" opacity="0.85"/><circle cx="410" cy="470" r="160" fill="none" stroke="#F7C9D3" stroke-width="26" opacity="0.85"/><circle cx="410" cy="470" r="80" fill="none" stroke="#FFE9EF" stroke-width="26" opacity="0.85"/><circle cx="410" cy="470" r="42" fill="#36121D" opacity="0.8"/><circle cx="120" cy="900" r="150" fill="#FFE9EF" opacity="0.35"/></g>
+<rect width="800" height="1000" fill="url(#vg)"/>
+</svg>
