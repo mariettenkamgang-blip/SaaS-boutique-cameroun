@@ -1,0 +1,16 @@
+{
+  "name": "loryflow-fashion",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Loryflow Fashion — SaaS e-commerce pour boutiques de mode au Cameroun (FCFA, Mobile Money)",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "start": "node server/index.js",
+    "test": "node --test tests/*.test.js"
+  }
+}
