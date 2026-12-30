@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { X, Upload, Link2, Trash2, Loader2, ImageOff } from 'lucide-react';
 import { fileToDataUrl } from '../lib/image.js';
 
 export function Logo({ light = false, compact = false, to = '/' }) {
   return (
-    <a href={to} className="inline-flex items-center gap-2.5" aria-label="Loryflow Fashion — accueil">
+    <Link to={to} className="inline-flex items-center gap-2.5" aria-label="Loryflow Fashion — accueil">
       <span
         className={`grid h-9 w-9 place-items-center rounded-xl font-display text-lg font-semibold ${
           light ? 'bg-cream-50 text-clay-700' : 'bg-ink-950 text-cream-50'
@@ -22,7 +23,7 @@ export function Logo({ light = false, compact = false, to = '/' }) {
           </span>
         </span>
       )}
-    </a>
+    </Link>
   );
 }
 
